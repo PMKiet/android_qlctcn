@@ -1,0 +1,300 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5F7FA"
+    android:fillViewport="true">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="16dp">
+
+        <!-- Nút Đóng & Tiêu đề -->
+        <ImageButton
+            android:id="@+id/btnCloseAddTx"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="@android:color/transparent"
+            android:contentDescription="Đóng"
+            android:src="@android:drawable/ic_menu_close_clear_cancel"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/tvTitleAddTx"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:text="Thêm giao dịch mới"
+            android:textColor="#111827"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="@id/btnCloseAddTx"
+            app:layout_constraintStart_toEndOf="@id/btnCloseAddTx"
+            app:layout_constraintTop_toTopOf="@id/btnCloseAddTx" />
+
+        <!-- Chọn Khoản Chi / Khoản Thu -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/boxTypeSelect"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="#FFFFFF"
+            android:padding="6dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/btnCloseAddTx">
+
+            <Button
+                android:id="@+id/btnTypeExpense"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_marginEnd="4dp"
+                android:backgroundTint="#FEE2E2"
+                android:text="↗ Khoản Chi"
+                android:textColor="#DC2626"
+                android:textStyle="bold"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toStartOf="@id/btnTypeIncome"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <Button
+                android:id="@+id/btnTypeIncome"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_marginStart="4dp"
+                android:backgroundTint="#F3F4F6"
+                android:text="↙ Khoản Thu"
+                android:textColor="#374151"
+                android:textStyle="bold"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/btnTypeExpense"
+                app:layout_constraintTop_toTopOf="parent" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- Khung nhập số tiền + Phím nhanh -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/boxAmount"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="#FFFFFF"
+            android:padding="14dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/boxTypeSelect">
+
+            <TextView
+                android:id="@+id/lblAmount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Số tiền (VND)*"
+                android:textColor="#4B5563"
+                android:textSize="13sp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <EditText
+                android:id="@+id/edtTxAmount"
+                android:layout_width="0dp"
+                android:layout_height="52dp"
+                android:layout_marginTop="6dp"
+                android:background="#F3F4F6"
+                android:gravity="end|center_vertical"
+                android:hint="0"
+                android:inputType="number"
+                android:paddingHorizontal="14dp"
+                android:textColor="#DC2626"
+                android:textSize="24sp"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/lblAmount" />
+
+            <Button
+                android:id="@+id/btnQuick50k"
+                android:layout_width="0dp"
+                android:layout_height="38dp"
+                android:layout_marginTop="10dp"
+                android:layout_marginEnd="4dp"
+                android:backgroundTint="#EEF2FF"
+                android:text="+50k"
+                android:textColor="#374151"
+                android:textSize="12sp"
+                app:layout_constraintEnd_toStartOf="@id/btnQuick100k"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/edtTxAmount" />
+
+            <Button
+                android:id="@+id/btnQuick100k"
+                android:layout_width="0dp"
+                android:layout_height="38dp"
+                android:layout_marginHorizontal="4dp"
+                android:backgroundTint="#EEF2FF"
+                android:text="+100k"
+                android:textColor="#374151"
+                android:textSize="12sp"
+                app:layout_constraintEnd_toStartOf="@id/btnQuick200k"
+                app:layout_constraintStart_toEndOf="@id/btnQuick50k"
+                app:layout_constraintTop_toTopOf="@id/btnQuick50k" />
+
+            <Button
+                android:id="@+id/btnQuick200k"
+                android:layout_width="0dp"
+                android:layout_height="38dp"
+                android:layout_marginHorizontal="4dp"
+                android:backgroundTint="#EEF2FF"
+                android:text="+200k"
+                android:textColor="#374151"
+                android:textSize="12sp"
+                app:layout_constraintEnd_toStartOf="@id/btnQuick500k"
+                app:layout_constraintStart_toEndOf="@id/btnQuick100k"
+                app:layout_constraintTop_toTopOf="@id/btnQuick50k" />
+
+            <Button
+                android:id="@+id/btnQuick500k"
+                android:layout_width="0dp"
+                android:layout_height="38dp"
+                android:layout_marginStart="4dp"
+                android:backgroundTint="#EEF2FF"
+                android:text="+500k"
+                android:textColor="#374151"
+                android:textSize="12sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/btnQuick200k"
+                app:layout_constraintTop_toTopOf="@id/btnQuick50k" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- Khung nhập Tên giao dịch, Danh mục, Ngày, Ghi chú (Đã bỏ Ví thanh toán) -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/boxDetails"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="#FFFFFF"
+            android:padding="14dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/boxAmount">
+
+            <TextView
+                android:id="@+id/lblTxName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Tên giao dịch*"
+                android:textColor="#4B5563"
+                android:textSize="13sp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <EditText
+                android:id="@+id/edtTxName"
+                android:layout_width="0dp"
+                android:layout_height="46dp"
+                android:layout_marginTop="4dp"
+                android:background="#F3F4F6"
+                android:hint="Ví dụ: Ăn trưa cơm văn phòng"
+                android:inputType="text"
+                android:paddingHorizontal="12dp"
+                android:textSize="14sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/lblTxName" />
+
+            <TextView
+                android:id="@+id/lblTxCat"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Danh mục*"
+                android:textColor="#4B5563"
+                android:textSize="13sp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/edtTxName" />
+
+            <Spinner
+                android:id="@+id/spnTxCategory"
+                android:layout_width="0dp"
+                android:layout_height="46dp"
+                android:layout_marginTop="4dp"
+                android:background="#F3F4F6"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/lblTxCat" />
+
+            <TextView
+                android:id="@+id/lblTxDate"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Ngày giao dịch*"
+                android:textColor="#4B5563"
+                android:textSize="13sp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/spnTxCategory" />
+
+            <EditText
+                android:id="@+id/edtTxDate"
+                android:layout_width="0dp"
+                android:layout_height="46dp"
+                android:layout_marginTop="4dp"
+                android:background="#F3F4F6"
+                android:focusable="false"
+                android:paddingHorizontal="12dp"
+                android:text="30/11/2026"
+                android:textSize="14sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/lblTxDate" />
+
+            <TextView
+                android:id="@+id/lblTxNote"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Ghi chú (tùy chọn)"
+                android:textColor="#4B5563"
+                android:textSize="13sp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/edtTxDate" />
+
+            <EditText
+                android:id="@+id/edtTxNote"
+                android:layout_width="0dp"
+                android:layout_height="76dp"
+                android:layout_marginTop="4dp"
+                android:background="#F3F4F6"
+                android:gravity="top|start"
+                android:hint="Nhập ghi chú thêm (tối đa 100 ký tự)..."
+                android:maxLength="100"
+                android:padding="12dp"
+                android:textSize="14sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/lblTxNote" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- Nút Lưu giao dịch -->
+        <Button
+            android:id="@+id/btnSaveTx"
+            android:layout_width="0dp"
+            android:layout_height="50dp"
+            android:layout_marginTop="16dp"
+            android:backgroundTint="#16A34A"
+            android:text="✓ Lưu giao dịch"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/boxDetails" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>
