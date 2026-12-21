@@ -1,102 +1,104 @@
 package com.example.qlctcn;
 
+import android.content.SharedPreferences;
 import android.os.Bundle;
-import android.text.Editable;
-import android.text.TextWatcher;
-import android.view.View;
-import android.widget.AdapterView;
-import android.widget.ArrayAdapter;
-import android.widget.EditText;
-import android.widget.Spinner;
+import android.widget.Button;
+import android.widget.ImageButton;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+
+import com.google.firebase.firestore.DocumentSnapshot;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class AllTransactionsActivity extends AppCompatActivity {
 
-    private Spinner spnMonth, spnCategory;
-    private EditText edtSearch;
+    private final List<GiaoDich> allList = new ArrayList<>();
+    private final List<GiaoDich> showList = new ArrayList<>();
     private GiaoDichAdapter adapter;
+    private DatabaseHelper dbHelper;
+    private String userId;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_all_transactions);
 
-        findViewById(R.id.btnBackAllTx).setOnClickListener(v -> finish());
-        spnMonth = findViewById(R.id.spnAllMonth);
-        spnCategory = findViewById(R.id.spnAllCategory);
-        edtSearch = findViewById(R.id.edtSearchAllTx);
-        RecyclerView rv = findViewById(R.id.rvAllTransactions);
+        dbHelper = new DatabaseHelper();
+        SharedPreferences pref = getSharedPreferences("UserSession", MODE_PRIVATE);
+        userId = pref.getString("userId", "");
 
-        String[] dsThang = {"Tất cả tháng", "11/2026", "12/2026", "10/2026"};
-        spnMonth.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, dsThang));
+        ImageButton btnBack = findViewById(R.id.btnBackAll);
+        Button btnFilterAll = findViewById(R.id.btnFilterAll);
+        Button btnFilterChi = findViewById(R.id.btnFilterChi);
+        Button btnFilterThu = findViewById(R.id.btnFilterThu);
+        RecyclerView rvAll = findViewById(R.id.rvAllTransactions);
 
-        List<String> dsDanhMucLoc = new ArrayList<>();
-        dsDanhMucLoc.add("Tất cả danh mục");
-        dsDanhMucLoc.addAll(DuLieuTam.danhSachDanhMuc);
-        spnCategory.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, dsDanhMucLoc));
+        btnBack.setOnClickListener(v -> finish());
 
-        rv.setLayoutManager(new LinearLayoutManager(this));
-        // Thay dòng: adapter = new GiaoDichAdapter(DuLieuTam.danhSachGiaoDich);
-        // Bằng dòng này:
-        adapter = new GiaoDichAdapter(DuLieuTam.danhSachGiaoDich, this::locTatCa);
-        rv.setAdapter(adapter);
+        rvAll.setLayoutManager(new LinearLayoutManager(this));
+        adapter = new GiaoDichAdapter(showList, item -> {
+            dbHelper.xoaItem("GiaoDich", item.getId(), new DatabaseHelper.ActionCallback() {
+                @Override
+                public void onSuccess() {
+                    Toast.makeText(AllTransactionsActivity.this, "Đã xóa!", Toast.LENGTH_SHORT).show();
+                    loadAll();
+                }
 
-        AdapterView.OnItemSelectedListener listener = new AdapterView.OnItemSelectedListener() {
+                @Override
+                public void onError(String error) {
+                    Toast.makeText(AllTransactionsActivity.this, "Lỗi: " + error, Toast.LENGTH_SHORT).show();
+                }
+            });
+        });
+        rvAll.setAdapter(adapter);
+
+        btnFilterAll.setOnClickListener(v -> applyFilter("ALL"));
+        btnFilterChi.setOnClickListener(v -> applyFilter("CHI"));
+        btnFilterThu.setOnClickListener(v -> applyFilter("THU"));
+
+        loadAll();
+    }
+
+    private void loadAll() {
+        dbHelper.layTheoDieuKien("GiaoDich", "ma_nguoi_dung", userId, new DatabaseHelper.GetListCallback() {
             @Override
-            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
-                locTatCa();
+            public void onLoaded(List<DocumentSnapshot> documents) {
+                allList.clear();
+                for (DocumentSnapshot doc : documents) {
+                    Long soTien = doc.getLong("so_tien");
+                    allList.add(new GiaoDich(
+                            doc.getId(),
+                            doc.getString("ten_giao_dich"),
+                            soTien != null ? soTien : 0,
+                            doc.getString("loai_giao_dich"),
+                            doc.getString("ngay_giao_dich"),
+                            doc.getString("ghi_chu"),
+                            doc.getString("ma_danh_muc"),
+                            userId
+                    ));
+                }
+                applyFilter("ALL");
             }
 
             @Override
-            public void onNothingSelected(AdapterView<?> parent) {
-            }
-        };
-        spnMonth.setOnItemSelectedListener(listener);
-        spnCategory.setOnItemSelectedListener(listener);
-
-        edtSearch.addTextChangedListener(new TextWatcher() {
-            @Override
-            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
-            }
-
-            @Override
-            public void onTextChanged(CharSequence s, int start, int before, int count) {
-                locTatCa();
-            }
-
-            @Override
-            public void afterTextChanged(Editable s) {
+            public void onError(String error) {
+                Toast.makeText(AllTransactionsActivity.this, "Lỗi: " + error, Toast.LENGTH_SHORT).show();
             }
         });
     }
 
-    private void locTatCa() {
-        String thangChon = spnMonth.getSelectedItem().toString();
-        String danhMucChon = spnCategory.getSelectedItem().toString();
-        String tuKhoa = edtSearch.getText().toString().trim().toLowerCase();
-
-        List<GiaoDich> ketQua = new ArrayList<>();
-        for (GiaoDich gd : DuLieuTam.danhSachGiaoDich) {
-            boolean khopThang = thangChon.equals("Tất cả tháng") || gd.thangNam.equals(thangChon);
-            boolean khopDanhMuc = danhMucChon.equals("Tất cả danh mục") || gd.danhMuc.equals(danhMucChon);
-            boolean khopTuKhoa = tuKhoa.isEmpty() || gd.tenGiaoDich.toLowerCase().contains(tuKhoa);
-
-            if (khopThang && khopDanhMuc && khopTuKhoa) {
-                ketQua.add(gd);
+    private void applyFilter(String type) {
+        showList.clear();
+        for (GiaoDich g : allList) {
+            if ("ALL".equals(type) || type.equalsIgnoreCase(g.getLoaiGiaoDich())) {
+                showList.add(g);
             }
         }
-        adapter.capNhatDanhSach(ketQua);
-    }
-
-    @Override
-    protected void onResume() {
-        super.onResume();
-        locTatCa();
+        adapter.notifyDataSetChanged();
     }
 }

@@ -47,7 +47,6 @@ public class LoginActivity extends AppCompatActivity {
 
             btnLogin.setEnabled(false);
 
-            // Tận dụng hàm chung layTheoDieuKien
             dbHelper.layTheoDieuKien("NguoiDung", "ten_dang_nhap", user, new DatabaseHelper.GetListCallback() {
                 @Override
                 public void onLoaded(List<DocumentSnapshot> documents) {
@@ -60,6 +59,8 @@ public class LoginActivity extends AppCompatActivity {
                     DocumentSnapshot doc = documents.get(0);
                     String savedPass = doc.getString("mat_khau");
                     String hoTen = doc.getString("ho_ten");
+                    String email = doc.getString("Email");
+                    String soDienThoai = doc.getString("so_dien_thoai");
 
                     if (pass.equals(savedPass)) {
                         pref.edit()
@@ -67,6 +68,8 @@ public class LoginActivity extends AppCompatActivity {
                                 .putString("userId", doc.getId())
                                 .putString("username", user)
                                 .putString("fullName", hoTen != null ? hoTen : user)
+                                .putString("email", email != null ? email : "")
+                                .putString("phone", soDienThoai != null ? soDienThoai : "")
                                 .apply();
 
                         Toast.makeText(LoginActivity.this, "Đăng nhập thành công!", Toast.LENGTH_SHORT).show();
@@ -89,6 +92,6 @@ public class LoginActivity extends AppCompatActivity {
                 startActivity(new Intent(this, RegisterActivity.class)));
 
         tvForgot.setOnClickListener(v ->
-                Toast.makeText(this, "Chức năng đang phát triển", Toast.LENGTH_SHORT).show());
+                Toast.makeText(this, "Vui lòng liên hệ quản trị viên để cấp lại mật khẩu.", Toast.LENGTH_SHORT).show());
     }
 }

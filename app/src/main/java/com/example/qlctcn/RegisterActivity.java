@@ -24,6 +24,8 @@ public class RegisterActivity extends AppCompatActivity {
         DatabaseHelper dbHelper = new DatabaseHelper();
 
         EditText edtFullName = findViewById(R.id.edtFullName);
+        EditText edtEmail = findViewById(R.id.edtRegEmail);
+        EditText edtPhone = findViewById(R.id.edtRegPhone);
         EditText edtUsername = findViewById(R.id.edtRegUsername);
         EditText edtPassword = findViewById(R.id.edtRegPassword);
         EditText edtConfirm = findViewById(R.id.edtConfirmPassword);
@@ -35,12 +37,14 @@ public class RegisterActivity extends AppCompatActivity {
 
         btnRegister.setOnClickListener(v -> {
             String name = edtFullName.getText().toString().trim();
+            String email = edtEmail.getText().toString().trim();
+            String phone = edtPhone.getText().toString().trim();
             String user = edtUsername.getText().toString().trim();
             String pass = edtPassword.getText().toString().trim();
             String confirm = edtConfirm.getText().toString().trim();
 
             if (name.isEmpty() || user.isEmpty() || pass.isEmpty()) {
-                Toast.makeText(this, "Vui lòng nhập đầy đủ thông tin!", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, "Vui lòng nhập đầy đủ thông tin bắt buộc!", Toast.LENGTH_SHORT).show();
                 return;
             }
             if (pass.length() < 6) {
@@ -58,36 +62,35 @@ public class RegisterActivity extends AppCompatActivity {
 
             btnRegister.setEnabled(false);
 
-            // Kiểm tra trùng tên đăng nhập bằng hàm chung layTheoDieuKien
             dbHelper.layTheoDieuKien("NguoiDung", "ten_dang_nhap", user, new DatabaseHelper.GetListCallback() {
                 @Override
                 public void onLoaded(List<DocumentSnapshot> documents) {
                     if (!documents.isEmpty()) {
                         btnRegister.setEnabled(true);
                         Toast.makeText(RegisterActivity.this, "Tên đăng nhập đã tồn tại!", Toast.LENGTH_SHORT).show();
-                    } else {
-                        // Đóng gói dữ liệu vào Map và gọi hàm chung themItem
-                        Map<String, Object> data = new HashMap<>();
-                        data.put("ho_ten", name);
-                        data.put("ten_dang_nhap", user);
-                        data.put("mat_khau", pass);
-                        data.put("Email", "");
-                        data.put("so_dien_thoai", "");
-
-                        dbHelper.themItem("NguoiDung", data, new DatabaseHelper.ActionCallback() {
-                            @Override
-                            public void onSuccess() {
-                                Toast.makeText(RegisterActivity.this, "Đăng ký thành công!", Toast.LENGTH_SHORT).show();
-                                finish();
-                            }
-
-                            @Override
-                            public void onError(String error) {
-                                btnRegister.setEnabled(true);
-                                Toast.makeText(RegisterActivity.this, "Lỗi: " + error, Toast.LENGTH_SHORT).show();
-                            }
-                        });
+                        return;
                     }
+
+                    Map<String, Object> data = new HashMap<>();
+                    data.put("ho_ten", name);
+                    data.put("Email", email);
+                    data.put("so_dien_thoai", phone);
+                    data.put("ten_dang_nhap", user);
+                    data.put("mat_khau", pass);
+
+                    dbHelper.themItem("NguoiDung", data, new DatabaseHelper.ActionCallback() {
+                        @Override
+                        public void onSuccess() {
+                            Toast.makeText(RegisterActivity.this, "Đăng ký thành công! Hãy đăng nhập.", Toast.LENGTH_SHORT).show();
+                            finish();
+                        }
+
+                        @Override
+                        public void onError(String error) {
+                            btnRegister.setEnabled(true);
+                            Toast.makeText(RegisterActivity.this, "Lỗi: " + error, Toast.LENGTH_SHORT).show();
+                        }
+                    });
                 }
 
                 @Override

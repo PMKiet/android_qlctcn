@@ -16,36 +16,31 @@ public class MainActivity extends AppCompatActivity {
 
         BottomNavigationView navView = findViewById(R.id.nav_view);
 
-        // Mặc định mở trang Giao dịch (Trang chủ) khi vừa vào app
-        if (savedInstanceState == null) {
-            loadFragment(new TransactionFragment());
-        }
+        openFragment(new TransactionFragment());
 
-        // Bắt sự kiện bấm vào từng mục trên Bottom Navigation
         navView.setOnItemSelectedListener(item -> {
             int id = item.getItemId();
-
             if (id == R.id.nav_transaction) {
-                loadFragment(new TransactionFragment());
-                return true;
-            } else if (id == R.id.nav_statistic) {
-                loadFragment(new StatisticFragment());
+                openFragment(new TransactionFragment());
                 return true;
             } else if (id == R.id.nav_budget) {
-                loadFragment(new BudgetFragment());
+                openFragment(new BudgetFragment());
+                return true;
+            } else if (id == R.id.nav_statistic) {
+                openFragment(new StatisticFragment());
                 return true;
             } else if (id == R.id.nav_profile) {
-                loadFragment(new ProfileFragment());
+                openFragment(new ProfileFragment());
                 return true;
             }
             return false;
         });
     }
 
-    private void loadFragment(Fragment fragment) {
+    private void openFragment(Fragment fragment) {
         getSupportFragmentManager()
                 .beginTransaction()
-                .replace(R.id.fragment_container, fragment)
+                .replace(R.id.container, fragment)
                 .commit();
     }
 }

@@ -7,162 +7,124 @@ import android.os.Bundle;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ImageButton;
 import android.widget.Spinner;
-import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import java.text.SimpleDateFormat;
 import java.util.Calendar;
+import java.util.HashMap;
 import java.util.Locale;
+import java.util.Map;
 
 public class AddTransactionActivity extends AppCompatActivity {
 
-    private EditText edtAmount, edtName, edtDate, edtNote;
-    private Button btnExpense, btnIncome, btnSave;
-    private Spinner spnCategory;
-    private String loaiGiaoDich = "CHI";
-    private String thangNamDaChon = "11/2026";
-    private GiaoDich giaoDichDangSua = null; // null = Thêm mới, khác null = Đang sửa
+    private EditText edtAmount, edtTitle, edtDate, edtNote;
+    private Button btnExpense, btnIncome;
+    private boolean isExpense = true;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_add_transaction);
 
-        TextView tvTitle = findViewById(R.id.tvTitleAddTx);
-        btnExpense = findViewById(R.id.btnTypeExpense);
-        btnIncome = findViewById(R.id.btnTypeIncome);
-        edtAmount = findViewById(R.id.edtTxAmount);
-        edtName = findViewById(R.id.edtTxName);
-        edtDate = findViewById(R.id.edtTxDate);
-        edtNote = findViewById(R.id.edtTxNote);
-        spnCategory = findViewById(R.id.spnTxCategory);
-        btnSave = findViewById(R.id.btnSaveTx);
+        DatabaseHelper dbHelper = new DatabaseHelper();
+        SharedPreferences pref = getSharedPreferences("UserSession", MODE_PRIVATE);
+        String userId = pref.getString("userId", "");
 
-        findViewById(R.id.btnCloseAddTx).setOnClickListener(v -> finish());
+        ImageButton btnClose = findViewById(R.id.btnClose);
+        btnExpense = findViewById(R.id.btnExpense);
+        btnIncome = findViewById(R.id.btnIncome);
+        edtAmount = findViewById(R.id.edtAmount);
+        edtTitle = findViewById(R.id.edtTitle);
+        edtDate = findViewById(R.id.edtDate);
+        edtNote = findViewById(R.id.edtNote);
+        Spinner spnCategory = findViewById(R.id.spnCategory);
+        Button btnSave = findViewById(R.id.btnSaveTransaction);
 
-        btnExpense.setOnClickListener(v -> chonLoai("CHI"));
-        btnIncome.setOnClickListener(v -> chonLoai("THU"));
+        // Mặc định hôm nay
+        Calendar cal = Calendar.getInstance();
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault());
+        edtDate.setText(sdf.format(cal.getTime()));
 
-        findViewById(R.id.btnQuick50k).setOnClickListener(v -> congTienNhanh(50000));
-        findViewById(R.id.btnQuick100k).setOnClickListener(v -> congTienNhanh(100000));
-        findViewById(R.id.btnQuick200k).setOnClickListener(v -> congTienNhanh(200000));
-        findViewById(R.id.btnQuick500k).setOnClickListener(v -> congTienNhanh(500000));
+        btnClose.setOnClickListener(v -> finish());
 
-        // Nạp danh mục từ DuLieuTam
-        ArrayAdapter<String> catAdapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, DuLieuTam.danhSachDanhMuc);
-        spnCategory.setAdapter(catAdapter);
+        btnExpense.setOnClickListener(v -> {
+            isExpense = true;
+            btnExpense.setBackgroundColor(Color.parseColor("#FDE8E8"));
+            btnExpense.setTextColor(Color.parseColor("#DC2626"));
+            btnIncome.setBackgroundColor(Color.parseColor("#FFFFFF"));
+            btnIncome.setTextColor(Color.parseColor("#374151"));
+        });
 
-        // Kiểm tra xem có phải mở lên để SỬA không
-        String editId = getIntent().getStringExtra("EDIT_ID");
-        if (editId != null) {
-            for (GiaoDich gd : DuLieuTam.danhSachGiaoDich) {
-                if (gd.id.equals(editId)) {
-                    giaoDichDangSua = gd;
-                    break;
-                }
-            }
-        }
+        btnIncome.setOnClickListener(v -> {
+            isExpense = false;
+            btnIncome.setBackgroundColor(Color.parseColor("#ECFDF5"));
+            btnIncome.setTextColor(Color.parseColor("#059669"));
+            btnExpense.setBackgroundColor(Color.parseColor("#FFFFFF"));
+            btnExpense.setTextColor(Color.parseColor("#374151"));
+        });
 
-        // Nếu đang ở chế độ Sửa -> Đổ dữ liệu cũ lên giao diện
-        if (giaoDichDangSua != null) {
-            if (tvTitle != null) tvTitle.setText("Sửa giao dịch");
-            btnSave.setText("✓ Cập nhật giao dịch");
+        findViewById(R.id.btn50k).setOnClickListener(v -> addMoney(50000));
+        findViewById(R.id.btn100k).setOnClickListener(v -> addMoney(100000));
+        findViewById(R.id.btn200k).setOnClickListener(v -> addMoney(200000));
+        findViewById(R.id.btn500k).setOnClickListener(v -> addMoney(500000));
 
-            chonLoai(giaoDichDangSua.loai);
-            edtAmount.setText(String.valueOf(giaoDichDangSua.soTien));
-            edtName.setText(giaoDichDangSua.tenGiaoDich);
-            edtDate.setText(giaoDichDangSua.ngay);
-            edtNote.setText(giaoDichDangSua.ghiChu);
-            thangNamDaChon = giaoDichDangSua.thangNam;
+        String[] categories = {"Ăn uống", "Di chuyển", "Mua sắm", "Hóa đơn & Tiện ích", "Lương thưởng", "Khác"};
+        spnCategory.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, categories));
 
-            int viTriDanhMuc = DuLieuTam.danhSachDanhMuc.indexOf(giaoDichDangSua.danhMuc);
-            if (viTriDanhMuc >= 0) {
-                spnCategory.setSelection(viTriDanhMuc);
-            }
-        }
-
-        // Chọn ngày
         edtDate.setOnClickListener(v -> {
             Calendar c = Calendar.getInstance();
             new DatePickerDialog(this, (view, year, month, day) -> {
-                String ngayStr = String.format(Locale.getDefault(), "%02d/%02d/%d", day, month + 1, year);
-                thangNamDaChon = String.format(Locale.getDefault(), "%02d/%d", month + 1, year);
-                edtDate.setText(ngayStr);
+                String formatted = String.format(Locale.getDefault(), "%04d-%02d-%02d", year, month + 1, day);
+                edtDate.setText(formatted);
             }, c.get(Calendar.YEAR), c.get(Calendar.MONTH), c.get(Calendar.DAY_OF_MONTH)).show();
         });
 
-        // Nút Lưu (tự phân biệt Thêm mới hay Cập nhật)
         btnSave.setOnClickListener(v -> {
-            String tienStr = edtAmount.getText().toString().trim();
-            String ten = edtName.getText().toString().trim();
-            String danhMuc = spnCategory.getSelectedItem().toString();
-            String ngay = edtDate.getText().toString().trim();
-            String ghiChu = edtNote.getText().toString().trim();
+            String title = edtTitle.getText().toString().trim();
+            String amountStr = edtAmount.getText().toString().replaceAll("[^0-9]", "");
+            String date = edtDate.getText().toString().trim();
+            String note = edtNote.getText().toString().trim();
+            String category = spnCategory.getSelectedItem().toString();
 
-            if (tienStr.isEmpty() || ten.isEmpty()) {
-                Toast.makeText(this, "Vui lòng nhập số tiền và tên giao dịch!", Toast.LENGTH_SHORT).show();
+            if (title.isEmpty() || amountStr.isEmpty()) {
+                Toast.makeText(this, "Vui lòng nhập tên giao dịch và số tiền!", Toast.LENGTH_SHORT).show();
                 return;
             }
 
-            long soTien = Long.parseLong(tienStr);
+            long amount = Long.parseLong(amountStr);
+            Map<String, Object> data = new HashMap<>();
+            data.put("ten_giao_dich", title);
+            data.put("so_tien", amount);
+            data.put("loai_giao_dich", isExpense ? "CHI" : "THU");
+            data.put("ngay_giao_dich", date);
+            data.put("ghi_chu", note);
+            data.put("ma_danh_muc", category);
+            data.put("ma_nguoi_dung", userId);
 
-            if (giaoDichDangSua != null) {
-                // CẬP NHẬT giao dịch cũ (sau này nối Firestore: db.collection("transactions").document(giaoDichDangSua.id).set(...))
-                giaoDichDangSua.tenGiaoDich = ten;
-                giaoDichDangSua.soTien = soTien;
-                giaoDichDangSua.loai = loaiGiaoDich;
-                giaoDichDangSua.danhMuc = danhMuc;
-                giaoDichDangSua.ngay = ngay;
-                giaoDichDangSua.thangNam = thangNamDaChon;
-                giaoDichDangSua.ghiChu = ghiChu;
+            btnSave.setEnabled(false);
+            dbHelper.themItem("GiaoDich", data, new DatabaseHelper.ActionCallback() {
+                @Override
+                public void onSuccess() {
+                    Toast.makeText(AddTransactionActivity.this, "Đã lưu giao dịch!", Toast.LENGTH_SHORT).show();
+                    finish();
+                }
 
-                Toast.makeText(this, "Đã cập nhật giao dịch!", Toast.LENGTH_SHORT).show();
-            } else {
-                // THÊM MỚI giao dịch
-                SharedPreferences pref = getSharedPreferences("UserSession", MODE_PRIVATE);
-                String userId = pref.getString("username", "user");
-
-                GiaoDich gdMoi = new GiaoDich(
-                        String.valueOf(System.currentTimeMillis()),
-                        userId,
-                        ten,
-                        soTien,
-                        loaiGiaoDich,
-                        danhMuc,
-                        ngay,
-                        thangNamDaChon,
-                        ghiChu
-                );
-                DuLieuTam.danhSachGiaoDich.add(0, gdMoi);
-                Toast.makeText(this, "Đã lưu giao dịch!", Toast.LENGTH_SHORT).show();
-            }
-
-            finish();
+                @Override
+                public void onError(String error) {
+                    btnSave.setEnabled(true);
+                    Toast.makeText(AddTransactionActivity.this, "Lỗi lưu: " + error, Toast.LENGTH_SHORT).show();
+                }
+            });
         });
     }
 
-    private void chonLoai(String loai) {
-        loaiGiaoDich = loai;
-        if ("CHI".equals(loai)) {
-            btnExpense.setBackgroundColor(Color.parseColor("#FEE2E2"));
-            btnExpense.setTextColor(Color.parseColor("#DC2626"));
-            btnIncome.setBackgroundColor(Color.parseColor("#F3F4F6"));
-            btnIncome.setTextColor(Color.parseColor("#374151"));
-            edtAmount.setTextColor(Color.parseColor("#DC2626"));
-        } else {
-            btnIncome.setBackgroundColor(Color.parseColor("#DCFCE7"));
-            btnIncome.setTextColor(Color.parseColor("#16A34A"));
-            btnExpense.setBackgroundColor(Color.parseColor("#F3F4F6"));
-            btnExpense.setTextColor(Color.parseColor("#374151"));
-            edtAmount.setTextColor(Color.parseColor("#16A34A"));
-        }
-    }
-
-    private void congTienNhanh(long them) {
-        String cur = edtAmount.getText().toString().trim();
-        long hienTai = cur.isEmpty() ? 0 : Long.parseLong(cur);
-        edtAmount.setText(String.valueOf(hienTai + them));
+    private void addMoney(long amount) {
+        String currentText = edtAmount.getText().toString().replaceAll("[^0-9]", "");
+        long current = currentText.isEmpty() ? 0 : Long.parseLong(currentText);
+        edtAmount.setText(String.valueOf(current + amount));
     }
 }

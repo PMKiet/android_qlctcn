@@ -1,326 +1,154 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#F5F7FA"
-    android:fillViewport="true">
+    android:orientation="vertical"
+    android:padding="16dp">
 
-    <androidx.constraintlayout.widget.ConstraintLayout
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Tổng quan giao dịch"
+        android:textColor="#111827"
+        android:textSize="20sp"
+        android:textStyle="bold" />
+
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:paddingBottom="20dp">
+        android:layout_marginTop="12dp"
+        android:background="#FFFFFF"
+        android:orientation="vertical"
+        android:padding="16dp">
 
-        <!-- Thanh tiêu đề + Nút Thêm giao dịch -->
-        <androidx.constraintlayout.widget.ConstraintLayout
-            android:id="@+id/topBarTx"
-            android:layout_width="0dp"
-            android:layout_height="56dp"
-            android:background="#FFFFFF"
-            android:paddingHorizontal="16dp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent">
-
-            <TextView
-                android:id="@+id/tvPageTitle"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Giao Dịch"
-                android:textColor="#111827"
-                android:textSize="20sp"
-                android:textStyle="bold"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
-
-            <Button
-                android:id="@+id/btnOpenAddTx"
-                android:layout_width="wrap_content"
-                android:layout_height="40dp"
-                android:backgroundTint="#16A34A"
-                android:paddingHorizontal="14dp"
-                android:text="+ Thêm giao dịch"
-                android:textColor="#FFFFFF"
-                android:textSize="13sp"
-                android:textStyle="bold"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
-
-        </androidx.constraintlayout.widget.ConstraintLayout>
-
-        <!-- Banner chào người dùng -->
-        <androidx.constraintlayout.widget.ConstraintLayout
-            android:id="@+id/bannerGreeting"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:background="#16A34A"
-            android:padding="16dp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/topBarTx">
-
-            <ImageView
-                android:id="@+id/imgUserHome"
-                android:layout_width="44dp"
-                android:layout_height="44dp"
-                android:background="#DCFCE7"
-                android:contentDescription="Avatar"
-                android:padding="8dp"
-                android:src="@android:drawable/ic_menu_myplaces"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
-
-            <TextView
-                android:id="@+id/tvGreetingName"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="12dp"
-                android:text="Xin chào, Nguyễn Văn A"
-                android:textColor="#FFFFFF"
-                android:textSize="17sp"
-                android:textStyle="bold"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toEndOf="@id/imgUserHome"
-                app:layout_constraintTop_toTopOf="@id/imgUserHome" />
-
-            <TextView
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="12dp"
-                android:text="Quản lý tài chính cá nhân"
-                android:textColor="#DCFCE7"
-                android:textSize="12sp"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toEndOf="@id/imgUserHome"
-                app:layout_constraintTop_toBottomOf="@id/tvGreetingName" />
-
-        </androidx.constraintlayout.widget.ConstraintLayout>
-
-        <!-- Hàng bộ lọc: Nút Tất cả + Dropdown Tháng + Dropdown Danh mục -->
-        <androidx.constraintlayout.widget.ConstraintLayout
-            android:id="@+id/rowFilters"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginHorizontal="16dp"
-            android:layout_marginTop="12dp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/bannerGreeting">
-
-            <Button
-                android:id="@+id/btnFilterAll"
-                android:layout_width="wrap_content"
-                android:layout_height="42dp"
-                android:backgroundTint="#16A34A"
-                android:minWidth="0dp"
-                android:paddingHorizontal="12dp"
-                android:text="Tất cả"
-                android:textColor="#FFFFFF"
-                android:textSize="12sp"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
-
-            <Spinner
-                android:id="@+id/spnFilterMonth"
-                android:layout_width="0dp"
-                android:layout_height="42dp"
-                android:layout_marginStart="6dp"
-                android:background="#FFFFFF"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toStartOf="@id/spnFilterCategory"
-                app:layout_constraintStart_toEndOf="@id/btnFilterAll"
-                app:layout_constraintTop_toTopOf="parent" />
-
-            <Spinner
-                android:id="@+id/spnFilterCategory"
-                android:layout_width="0dp"
-                android:layout_height="42dp"
-                android:layout_marginStart="6dp"
-                android:background="#FFFFFF"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toEndOf="@id/spnFilterMonth"
-                app:layout_constraintTop_toTopOf="parent" />
-
-        </androidx.constraintlayout.widget.ConstraintLayout>
-
-        <!-- Thanh tìm kiếm (Đã sửa màu chữ đen và hint xám rõ ràng) -->
-        <EditText
-            android:id="@+id/edtSearchTx"
-            android:layout_width="0dp"
-            android:layout_height="46dp"
-            android:layout_marginHorizontal="16dp"
-            android:layout_marginTop="10dp"
-            android:background="#FFFFFF"
-            android:drawableStart="@android:drawable/ic_menu_search"
-            android:drawablePadding="8dp"
-            android:hint="Tìm kiếm giao dịch..."
-            android:inputType="text"
-            android:paddingHorizontal="12dp"
-            android:textColor="#111827"
-            android:textColorHint="#6B7280"
-            android:textSize="14sp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/rowFilters" />
-
-        <!-- Thẻ Số dư hiện tại (Cố định theo tổng dữ liệu) -->
-        <androidx.constraintlayout.widget.ConstraintLayout
-            android:id="@+id/cardBalance"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginHorizontal="16dp"
-            android:layout_marginTop="12dp"
-            android:background="#FFFFFF"
-            android:padding="16dp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/edtSearchTx">
-
-            <TextView
-                android:id="@+id/lblBalance"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Số dư hiện tại"
-                android:textColor="#6B7280"
-                android:textSize="13sp"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
-
-            <TextView
-                android:id="@+id/tvBalance"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:text="0 đ"
-                android:textColor="#111827"
-                android:textSize="26sp"
-                android:textStyle="bold"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/lblBalance" />
-
-            <View
-                android:id="@+id/lineBalance"
-                android:layout_width="0dp"
-                android:layout_height="1dp"
-                android:layout_marginTop="12dp"
-                android:background="#F3F4F6"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/tvBalance" />
-
-            <TextView
-                android:id="@+id/lblIncome"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:text="↑ Tổng thu"
-                android:textColor="#6B7280"
-                android:textSize="12sp"
-                app:layout_constraintEnd_toStartOf="@id/lblExpense"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/lineBalance" />
-
-            <TextView
-                android:id="@+id/tvTotalIncome"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
-                android:text="+0 đ"
-                android:textColor="#16A34A"
-                android:textSize="15sp"
-                android:textStyle="bold"
-                app:layout_constraintEnd_toEndOf="@id/lblIncome"
-                app:layout_constraintStart_toStartOf="@id/lblIncome"
-                app:layout_constraintTop_toBottomOf="@id/lblIncome" />
-
-            <TextView
-                android:id="@+id/lblExpense"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:text="↓ Tổng chi"
-                android:textColor="#6B7280"
-                android:textSize="12sp"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toEndOf="@id/lblIncome"
-                app:layout_constraintTop_toBottomOf="@id/lineBalance" />
-
-            <TextView
-                android:id="@+id/tvTotalExpense"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
-                android:text="-0 đ"
-                android:textColor="#DC2626"
-                android:textSize="15sp"
-                android:textStyle="bold"
-                app:layout_constraintEnd_toEndOf="@id/lblExpense"
-                app:layout_constraintStart_toStartOf="@id/lblExpense"
-                app:layout_constraintTop_toBottomOf="@id/lblExpense" />
-
-        </androidx.constraintlayout.widget.ConstraintLayout>
-
-        <!-- Tiêu đề Lịch sử giao dịch + Xem tất cả -->
         <TextView
-            android:id="@+id/tvHistoryTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="16dp"
-            android:layout_marginTop="16dp"
-            android:text="Lịch sử giao dịch"
+            android:text="SỐ DƯ HIỆN TẠI"
+            android:textColor="#6B7280"
+            android:textSize="12sp" />
+
+        <TextView
+            android:id="@+id/tvTotalBalance"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="0 đ"
+            android:textColor="#111827"
+            android:textSize="26sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:background="#ECFDF5"
+                android:orientation="vertical"
+                android:padding="10dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="↙ Tổng thu"
+                    android:textColor="#059669"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/tvTotalIncome"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="0 đ"
+                    android:textColor="#059669"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:layout_weight="1"
+                android:background="#FEF2F2"
+                android:orientation="vertical"
+                android:padding="10dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="↗ Tổng chi"
+                    android:textColor="#DC2626"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/tvTotalExpense"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="0 đ"
+                    android:textColor="#DC2626"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <Button
+        android:id="@+id/btnOpenAddTransaction"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginTop="12dp"
+        android:backgroundTint="#16A34A"
+        android:text="+ Thêm giao dịch mới"
+        android:textColor="#FFFFFF"
+        android:textStyle="bold" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Giao dịch gần đây"
             android:textColor="#111827"
             android:textSize="16sp"
-            android:textStyle="bold"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/cardBalance" />
+            android:textStyle="bold" />
 
         <TextView
-            android:id="@+id/tvSeeAllHistory"
+            android:id="@+id/tvViewAllTransactions"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginEnd="16dp"
-            android:padding="4dp"
-            android:text="Xem tất cả ›"
+            android:text="Xem tất cả &gt;"
             android:textColor="#16A34A"
             android:textSize="13sp"
-            android:textStyle="bold"
-            app:layout_constraintBottom_toBottomOf="@id/tvHistoryTitle"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="@id/tvHistoryTitle" />
+            android:textStyle="bold" />
+    </LinearLayout>
 
-        <!-- Danh sách tối đa 10 giao dịch gần nhất -->
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/rvTransactions"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginHorizontal="16dp"
-            android:layout_marginTop="8dp"
-            android:nestedScrollingEnabled="false"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/tvHistoryTitle" />
+    <TextView
+        android:id="@+id/tvEmptyTransactions"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:gravity="center"
+        android:text="Chưa có giao dịch nào."
+        android:textColor="#6B7280"
+        android:visibility="gone" />
 
-        <!-- Nút Xem thêm ở dưới cùng -->
-        <TextView
-            android:id="@+id/tvSeeMoreBottom"
-            android:layout_width="0dp"
-            android:layout_height="42dp"
-            android:layout_marginHorizontal="16dp"
-            android:layout_marginTop="6dp"
-            android:background="#FFFFFF"
-            android:gravity="center"
-            android:text="Xem thêm"
-            android:textColor="#16A34A"
-            android:textSize="14sp"
-            android:textStyle="bold"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/rvTransactions" />
-
-    </androidx.constraintlayout.widget.ConstraintLayout>
-</ScrollView>
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvRecentTransactions"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="8dp"
+        android:layout_weight="1" />
+</LinearLayout>

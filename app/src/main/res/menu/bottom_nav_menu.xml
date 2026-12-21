@@ -1,24 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
-
     <item
         android:id="@+id/nav_transaction"
         android:icon="@android:drawable/ic_menu_agenda"
         android:title="Giao dịch" />
-
-    <item
-        android:id="@+id/nav_statistic"
-        android:icon="@android:drawable/ic_menu_sort_by_size"
-        android:title="Thống kê" />
-
     <item
         android:id="@+id/nav_budget"
         android:icon="@android:drawable/ic_menu_recent_history"
         android:title="Hạn mức" />
-
+    <item
+        android:id="@+id/nav_statistic"
+        android:icon="@android:drawable/ic_menu_info_details"
+        android:title="Thống kê" />
     <item
         android:id="@+id/nav_profile"
         android:icon="@android:drawable/ic_menu_myplaces"
         android:title="Cá nhân" />
-
 </menu>

@@ -1,7 +1,6 @@
 package com.example.qlctcn;
 
 import com.google.firebase.firestore.DocumentSnapshot;
-
 import com.google.firebase.firestore.FirebaseFirestore;
 
 import java.util.List;
@@ -15,19 +14,17 @@ public class DatabaseHelper {
         db = FirebaseFirestore.getInstance();
     }
 
-    // Callback chung cho Thêm / Sửa / Xóa
     public interface ActionCallback {
         void onSuccess();
         void onError(String error);
     }
 
-    // Callback chung cho Lấy dữ liệu
     public interface GetListCallback {
         void onLoaded(List<DocumentSnapshot> documents);
         void onError(String error);
     }
 
-    // 1. THÊM ITEM (Dùng chung cho mọi collection)
+    // 1. THÊM ITEM
     public void themItem(String tenBang, Map<String, Object> data, ActionCallback cb) {
         db.collection(tenBang)
                 .add(data)
@@ -35,7 +32,7 @@ public class DatabaseHelper {
                 .addOnFailureListener(e -> cb.onError(e.getMessage()));
     }
 
-    // 2. SỬA ITEM (Truyền tên bảng + ID document + dữ liệu mới)
+    // 2. SỬA ITEM
     public void suaItem(String tenBang, String docId, Map<String, Object> data, ActionCallback cb) {
         db.collection(tenBang)
                 .document(docId)
@@ -44,7 +41,7 @@ public class DatabaseHelper {
                 .addOnFailureListener(e -> cb.onError(e.getMessage()));
     }
 
-    // 3. XÓA ITEM (Truyền tên bảng + ID document)
+    // 3. XÓA ITEM
     public void xoaItem(String tenBang, String docId, ActionCallback cb) {
         db.collection(tenBang)
                 .document(docId)
@@ -53,7 +50,7 @@ public class DatabaseHelper {
                 .addOnFailureListener(e -> cb.onError(e.getMessage()));
     }
 
-    // 4. LẤY TOÀN BỘ ITEM CỦA 1 BẢNG
+    // 4. LẤY TOÀN BỘ ITEM
     public void layTatCa(String tenBang, GetListCallback cb) {
         db.collection(tenBang)
                 .get()
@@ -61,7 +58,7 @@ public class DatabaseHelper {
                 .addOnFailureListener(e -> cb.onError(e.getMessage()));
     }
 
-    // 5. LẤY TOÀN BỘ ITEM THEO 1 ĐIỀU KIỆN (Ví dụ: lấy theo ten_dang_nhap hoặc ma_nguoi_dung)
+    // 5. LẤY ITEM THEO 1 ĐIỀU KIỆN
     public void layTheoDieuKien(String tenBang, String tenTruong, Object giaTri, GetListCallback cb) {
         db.collection(tenBang)
                 .whereEqualTo(tenTruong, giaTri)
