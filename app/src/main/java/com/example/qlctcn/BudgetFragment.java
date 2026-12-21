@@ -19,6 +19,7 @@ import com.google.firebase.firestore.DocumentSnapshot;
 
 import java.text.NumberFormat;
 import java.text.SimpleDateFormat;
+import java.util.Calendar;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
@@ -34,8 +35,10 @@ public class BudgetFragment extends Fragment {
     private DatabaseHelper dbHelper;
     private String userId;
     private String currentMonth;
+    private String prevMonth;
     private String currentBudgetDocId = null;
     private long currentLimit = 6000000;
+    private long prevLimit = 0;
     private long currentSpent = 0;
 
     @Override
@@ -45,7 +48,12 @@ public class BudgetFragment extends Fragment {
         dbHelper = new DatabaseHelper();
         SharedPreferences pref = requireActivity().getSharedPreferences("UserSession", Context.MODE_PRIVATE);
         userId = pref.getString("userId", "");
-        currentMonth = new SimpleDateFormat("yyyy-MM", Locale.getDefault()).format(new Date());
+
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM", Locale.getDefault());
+        currentMonth = sdf.format(new Date());
+        Calendar cal = Calendar.getInstance();
+        cal.add(Calendar.MONTH, -1);
+        prevMonth = sdf.format(cal.getTime());
 
         tvBudgetLimit = view.findViewById(R.id.tvBudgetLimit);
         tvSpent = view.findViewById(R.id.tvSpent);
@@ -55,10 +63,20 @@ public class BudgetFragment extends Fragment {
         edtNewBudget = view.findViewById(R.id.edtNewBudget);
         layoutWarning = view.findViewById(R.id.layoutWarning);
         Button btnSave = view.findViewById(R.id.btnSaveBudget);
+        Button btnCopyPrev = view.findViewById(R.id.btnCopyPrevMonth);
 
         view.findViewById(R.id.btnAdd500kBudget).setOnClickListener(v -> addMoney(500000));
         view.findViewById(R.id.btnAdd1000kBudget).setOnClickListener(v -> addMoney(1000000));
         view.findViewById(R.id.btnAdd2000kBudget).setOnClickListener(v -> addMoney(2000000));
+
+        btnCopyPrev.setOnClickListener(v -> {
+            if (prevLimit > 0) {
+                edtNewBudget.setText(String.valueOf(prevLimit));
+                Toast.makeText(getContext(), "Đã lấy hạn mức tháng trước!", Toast.LENGTH_SHORT).show();
+            } else {
+                Toast.makeText(getContext(), "Chưa có hạn mức tháng trước (" + prevMonth + ")", Toast.LENGTH_SHORT).show();
+            }
+        });
 
         btnSave.setOnClickListener(v -> saveBudget());
 
@@ -83,12 +101,15 @@ public class BudgetFragment extends Fragment {
         dbHelper.layTheoDieuKien("HanMuc", "ma_nguoi_dung", userId, new DatabaseHelper.GetListCallback() {
             @Override
             public void onLoaded(List<DocumentSnapshot> documents) {
+                prevLimit = 0;
                 for (DocumentSnapshot doc : documents) {
-                    if (currentMonth.equals(doc.getString("thang_nam"))) {
+                    String thang = doc.getString("thang_nam");
+                    Long hm = doc.getLong("so_tien_han_muc");
+                    if (currentMonth.equals(thang)) {
                         currentBudgetDocId = doc.getId();
-                        Long hm = doc.getLong("so_tien_han_muc");
                         if (hm != null) currentLimit = hm;
-                        break;
+                    } else if (prevMonth.equals(thang)) {
+                        if (hm != null) prevLimit = hm;
                     }
                 }
                 loadSpent();

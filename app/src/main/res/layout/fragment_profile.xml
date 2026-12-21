@@ -103,10 +103,30 @@
         </LinearLayout>
 
         <Button
+            android:id="@+id/btnEditProfile"
+            android:layout_width="match_parent"
+            android:layout_height="46dp"
+            android:layout_marginTop="14dp"
+            android:backgroundTint="#16A34A"
+            android:text="Chỉnh sửa hồ sơ"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btnChangePassword"
+            android:layout_width="match_parent"
+            android:layout_height="46dp"
+            android:layout_marginTop="8dp"
+            android:backgroundTint="#E5E7EB"
+            android:text="Đổi mật khẩu"
+            android:textColor="#111827"
+            android:textStyle="bold" />
+
+        <Button
             android:id="@+id/btnLogout"
             android:layout_width="match_parent"
             android:layout_height="48dp"
-            android:layout_marginTop="20dp"
+            android:layout_marginTop="14dp"
             android:backgroundTint="#DC2626"
             android:text="Đăng xuất"
             android:textColor="#FFFFFF"

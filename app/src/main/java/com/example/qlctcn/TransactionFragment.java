@@ -1,5 +1,6 @@
 package com.example.qlctcn;
 
+import android.app.AlertDialog;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -47,19 +48,41 @@ public class TransactionFragment extends Fragment {
         TextView tvViewAll = view.findViewById(R.id.tvViewAllTransactions);
 
         rvTransactions.setLayoutManager(new LinearLayoutManager(getContext()));
-        adapter = new GiaoDichAdapter(list, item -> {
-            dbHelper.xoaItem("GiaoDich", item.getId(), new DatabaseHelper.ActionCallback() {
-                @Override
-                public void onSuccess() {
-                    Toast.makeText(getContext(), "Đã xóa giao dịch", Toast.LENGTH_SHORT).show();
-                    loadTransactions();
-                }
+        adapter = new GiaoDichAdapter(list, new GiaoDichAdapter.OnTransactionActionListener() {
+            @Override
+            public void onEditClick(GiaoDich item) {
+                Intent intent = new Intent(getActivity(), AddTransactionActivity.class);
+                intent.putExtra("edit_id", item.getId());
+                intent.putExtra("edit_title", item.getTenGiaoDich());
+                intent.putExtra("edit_amount", item.getSoTien());
+                intent.putExtra("edit_type", item.getLoaiGiaoDich());
+                intent.putExtra("edit_date", item.getNgayGiaoDich());
+                intent.putExtra("edit_note", item.getGhiChu());
+                intent.putExtra("edit_category", item.getMaDanhMuc());
+                startActivity(intent);
+            }
 
-                @Override
-                public void onError(String error) {
-                    Toast.makeText(getContext(), "Lỗi xóa: " + error, Toast.LENGTH_SHORT).show();
-                }
-            });
+            @Override
+            public void onDeleteClick(GiaoDich item) {
+                new AlertDialog.Builder(getContext())
+                        .setTitle("Xóa giao dịch")
+                        .setMessage("Bạn chắc chắn muốn xóa " + item.getTenGiaoDich() + "?")
+                        .setNegativeButton("Hủy", null)
+                        .setPositiveButton("Xóa", (d, w) ->
+                                dbHelper.xoaItem("GiaoDich", item.getId(), new DatabaseHelper.ActionCallback() {
+                                    @Override
+                                    public void onSuccess() {
+                                        Toast.makeText(getContext(), "Đã xóa giao dịch", Toast.LENGTH_SHORT).show();
+                                        loadTransactions();
+                                    }
+
+                                    @Override
+                                    public void onError(String error) {
+                                        Toast.makeText(getContext(), "Lỗi xóa: " + error, Toast.LENGTH_SHORT).show();
+                                    }
+                                }))
+                        .show();
+            }
         });
         rvTransactions.setAdapter(adapter);
 

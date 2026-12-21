@@ -26,6 +26,7 @@
                 android:src="@android:drawable/ic_menu_close_clear_cancel" />
 
             <TextView
+                android:id="@+id/tvAddHeader"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"

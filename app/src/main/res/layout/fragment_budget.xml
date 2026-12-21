@@ -183,10 +183,20 @@
             </LinearLayout>
 
             <Button
+                android:id="@+id/btnCopyPrevMonth"
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:layout_marginTop="8dp"
+                android:backgroundTint="#E5E7EB"
+                android:text="Bằng hạn mức tháng trước"
+                android:textColor="#111827"
+                android:textSize="13sp" />
+
+            <Button
                 android:id="@+id/btnSaveBudget"
                 android:layout_width="match_parent"
                 android:layout_height="46dp"
-                android:layout_marginTop="10dp"
+                android:layout_marginTop="8dp"
                 android:backgroundTint="#16A34A"
                 android:text="✓ Lưu hạn mức"
                 android:textColor="#FFFFFF"

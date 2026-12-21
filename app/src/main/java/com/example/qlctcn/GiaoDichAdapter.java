@@ -17,6 +17,7 @@ import java.util.Locale;
 public class GiaoDichAdapter extends RecyclerView.Adapter<GiaoDichAdapter.ViewHolder> {
 
     public interface OnTransactionActionListener {
+        void onEditClick(GiaoDich item);
         void onDeleteClick(GiaoDich item);
     }
 
@@ -43,16 +44,19 @@ public class GiaoDichAdapter extends RecyclerView.Adapter<GiaoDichAdapter.ViewHo
         boolean isChi = "CHI".equalsIgnoreCase(item.getLoaiGiaoDich());
 
         holder.tvTitle.setText(item.getTenGiaoDich());
-        holder.tvDate.setText(item.getNgayGiaoDich() + (item.getMaDanhMuc() != null && !item.getMaDanhMuc().isEmpty() ? " • " + item.getMaDanhMuc() : ""));
+        String dm = (item.getMaDanhMuc() != null && !item.getMaDanhMuc().isEmpty()) ? " • " + item.getMaDanhMuc() : "";
+        holder.tvDate.setText(item.getNgayGiaoDich() + dm);
         holder.tvIcon.setText(isChi ? "↗" : "↙");
         holder.tvIcon.setTextColor(Color.parseColor(isChi ? "#DC2626" : "#059669"));
         holder.tvAmount.setText((isChi ? "-" : "+") + nf.format(item.getSoTien()) + " đ");
         holder.tvAmount.setTextColor(Color.parseColor(isChi ? "#DC2626" : "#059669"));
 
+        holder.itemView.setOnClickListener(v -> {
+            if (listener != null) listener.onEditClick(item);
+        });
+
         holder.btnDelete.setOnClickListener(v -> {
-            if (listener != null) {
-                listener.onDeleteClick(item);
-            }
+            if (listener != null) listener.onDeleteClick(item);
         });
     }
 

@@ -26,6 +26,9 @@ public class MainActivity extends AppCompatActivity {
             } else if (id == R.id.nav_budget) {
                 openFragment(new BudgetFragment());
                 return true;
+            } else if (id == R.id.nav_category) {
+                openFragment(new CategoryFragment());
+                return true;
             } else if (id == R.id.nav_statistic) {
                 openFragment(new StatisticFragment());
                 return true;
